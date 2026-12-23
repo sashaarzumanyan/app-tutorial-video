@@ -1,0 +1,33 @@
+{
+ "ui": {
+  "home.title": "Today",
+  "home.sub": "2 habits",
+  "home.h1": "Drink water",
+  "home.h2": "Read 10 pages",
+  "form.title": "New habit",
+  "form.sub": "Pick a short name",
+  "form.label": "Name",
+  "form.sample": "Evening walk",
+  "form.next": "Next",
+  "rules.title": "Before you start",
+  "rules.text": "1. Your habits stay on your phone unless you turn on backup.\n\n2. You can edit or delete a habit at any time.\n\n3. Reminders are optional. You can turn them off in Settings.\n\n4. Your habits stay on your phone unless you turn on backup.\n\n5. You can edit or delete a habit at any time.\n\n6. Reminders are optional. You can turn them off in Settings.\n\n7. Your habits stay on your phone unless you turn on backup.\n\n8. You can edit or delete a habit at any time.\n\n9. Reminders are optional. You can turn them off in Settings.\n\n10. Your habits stay on your phone unless you turn on backup.\n\n11. You can edit or delete a habit at any time.\n\n12. Reminders are optional. You can turn them off in Settings.\n\n13. Your habits stay on your phone unless you turn on backup.\n\n14. You can edit or delete a habit at any time.\n\n15. Reminders are optional. You can turn them off in Settings.",
+  "rules.accept": "I agree",
+  "done.title": "Habit added",
+  "done.sub": "See you this evening"
+ },
+ "steps": {
+  "add": "Add a habit",
+  "check": "Check the rules",
+  "done": "All set"
+ },
+ "lines": {
+  "open": "Open the app|and tap the plus button.",
+  "name": "Type a short name for your habit.",
+  "rules": "Read the rules, then tap I agree.",
+  "done": "That's it! Your new habit is ready."
+ },
+ "titles": {
+  "intro": "How to add a habit",
+  "outro": "Small steps, every day"
+ }
+}

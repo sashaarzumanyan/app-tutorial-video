@@ -1,0 +1,15 @@
+body{background:#101416;color:#eef4f2;font-size:17px;line-height:1.35}
+*{box-sizing:border-box}
+.bar{position:absolute;inset-inline:0;top:0;height:44px;padding:12px 26px;font-size:15px;font-weight:600}
+.pad{position:absolute;inset:64px 24px 40px}
+h1{font-size:32px;line-height:1.2;margin:0 0 8px;font-weight:600}
+.dim{color:#9fb0ab}
+.card{background:#1b2225;border-radius:20px;padding:18px 20px;margin-top:14px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.dot{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid #35d0a5}
+.btn{position:absolute;inset-inline:24px;bottom:56px;min-height:60px;border-radius:30px;background:#35d0a5;color:#10241e;font-weight:600;font-size:18px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 20px}
+#plus{position:absolute;inset-inline-end:28px;bottom:60px;width:68px;height:68px;border-radius:24px;background:#35d0a5;color:#10241e;font-size:40px;display:flex;align-items:center;justify-content:center}
+.field{border:2px solid #35d0a5;border-radius:14px;padding:10px 16px;margin-top:26px;min-height:74px}
+.field small{color:#35d0a5;font-size:13px}
+#name{font-size:20px;min-height:27px}
+#text{position:absolute;inset:150px 24px 140px;overflow:hidden;color:#b9c7c3;white-space:normal}
+.ok{width:120px;height:120px;border-radius:50%;background:#35d0a5;color:#10241e;font-size:64px;display:flex;align-items:center;justify-content:center;margin:220px auto 30px}

@@ -1,0 +1,33 @@
+{
+ "ui": {
+  "home.title": "Hoy",
+  "home.sub": "2 hábitos",
+  "home.h1": "Beber agua",
+  "home.h2": "Leer 10 páginas",
+  "form.title": "Nuevo hábito",
+  "form.sub": "Elige un nombre corto",
+  "form.label": "Nombre",
+  "form.sample": "Paseo nocturno",
+  "form.next": "Siguiente",
+  "rules.title": "Antes de empezar",
+  "rules.text": "1. Tus hábitos se quedan en tu teléfono salvo que actives la copia de seguridad.\n\n2. Puedes editar o eliminar un hábito en cualquier momento.\n\n3. Los recordatorios son opcionales. Puedes desactivarlos en Ajustes.\n\n4. Tus hábitos se quedan en tu teléfono salvo que actives la copia de seguridad.\n\n5. Puedes editar o eliminar un hábito en cualquier momento.\n\n6. Los recordatorios son opcionales. Puedes desactivarlos en Ajustes.\n\n7. Tus hábitos se quedan en tu teléfono salvo que actives la copia de seguridad.\n\n8. Puedes editar o eliminar un hábito en cualquier momento.\n\n9. Los recordatorios son opcionales. Puedes desactivarlos en Ajustes.\n\n10. Tus hábitos se quedan en tu teléfono salvo que actives la copia de seguridad.\n\n11. Puedes editar o eliminar un hábito en cualquier momento.\n\n12. Los recordatorios son opcionales. Puedes desactivarlos en Ajustes.\n\n13. Tus hábitos se quedan en tu teléfono salvo que actives la copia de seguridad.\n\n14. Puedes editar o eliminar un hábito en cualquier momento.\n\n15. Los recordatorios son opcionales. Puedes desactivarlos en Ajustes.",
+  "rules.accept": "Acepto",
+  "done.title": "Hábito añadido",
+  "done.sub": "Nos vemos esta noche"
+ },
+ "steps": {
+  "add": "Añade un hábito",
+  "check": "Revisa las reglas",
+  "done": "Listo"
+ },
+ "lines": {
+  "open": "Abre la aplicación|y toca el botón más.",
+  "name": "Escribe un nombre corto para tu hábito.",
+  "rules": "Lee las reglas y toca Acepto.",
+  "done": "¡Eso es todo! Tu nuevo hábito está listo."
+ },
+ "titles": {
+  "intro": "Cómo añadir un hábito",
+  "outro": "Pequeños pasos, cada día"
+ }
+}

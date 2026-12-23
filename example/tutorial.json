@@ -1,0 +1,52 @@
+{
+  "name": "add-habit",
+  "source": "en",
+  "brand": {
+    "name": "Sample App",
+    "accent": "#35d0a5",
+    "on_accent": "#10241e",
+    "background": "#14191c",
+    "text": "#ffffff",
+    "font": "Inter, 'Noto Sans', 'Noto Sans Arabic', 'Noto Sans CJK JP', sans-serif"
+  },
+  "scenes": [
+    {
+      "screen": "home",
+      "line": "open",
+      "step": "add",
+      "highlight": "#plus",
+      "tap": "#plus"
+    },
+    {
+      "screen": "form",
+      "line": "name",
+      "step": "add",
+      "type": [
+        {
+          "into": "#name",
+          "text": "form.sample"
+        }
+      ],
+      "highlight": "#namebox"
+    },
+    {
+      "screen": "rules",
+      "line": "rules",
+      "step": "check",
+      "scroll": "#text",
+      "highlight": [
+        {
+          "at": 0.55,
+          "on": "#accept"
+        }
+      ],
+      "tap": "#accept"
+    },
+    {
+      "screen": "done",
+      "line": "done",
+      "step": "done",
+      "enter": "fade"
+    }
+  ]
+}
