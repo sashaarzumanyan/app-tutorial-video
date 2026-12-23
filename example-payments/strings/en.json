@@ -1,0 +1,41 @@
+{
+ "ui": {
+  "home.title": "Good morning",
+  "home.balance": "Balance",
+  "home.recent": "Recent",
+  "home.r1": "Coffee",
+  "home.r2": "Groceries",
+  "home.r3": "Refund",
+  "home.send": "Send money",
+  "form.title": "Send money",
+  "form.to": "To",
+  "form.name": "Name Surname",
+  "form.amount": "Amount",
+  "form.sum": "$120.00",
+  "form.next": "Continue",
+  "rules.title": "Check the details",
+  "rules.text": "1. Check the name before you send.\n\n2. You can cancel until the transfer is sent.\n\n3. You will get a message when it arrives.\n\n4. Check the name before you send.\n\n5. You can cancel until the transfer is sent.\n\n6. You will get a message when it arrives.\n\n7. Check the name before you send.\n\n8. You can cancel until the transfer is sent.\n\n9. You will get a message when it arrives.\n\n10. Check the name before you send.\n\n11. You can cancel until the transfer is sent.\n\n12. You will get a message when it arrives.",
+  "rules.accept": "Confirm",
+  "done.title": "Money sent",
+  "done.sub": "It should arrive soon"
+ },
+ "steps": {
+  "open": "Open the app",
+  "send": "Enter the amount",
+  "check": "Check the details",
+  "done": "All set"
+ },
+ "lines": {
+  "open": "Open the app|and tap Send money.",
+  "sum": "Enter the amount you want to send.",
+  "check": "Check the details, then tap Confirm.",
+  "done": "That's it! Your money is on its way."
+ },
+ "titles": {
+  "intro": "How to send money",
+  "outro": "Simple, step by step"
+ },
+ "keep": [
+  "form.sum"
+ ]
+}

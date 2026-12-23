@@ -1,0 +1,18 @@
+*{box-sizing:border-box}
+body{background:#f4f6f3;color:#12201b;font-size:17px;line-height:1.35}
+.bar{position:absolute;inset-inline:0;top:0;height:50px;padding:16px 30px;font-size:15px;font-weight:600}
+.pad{position:absolute;inset:78px 26px 30px}
+h1{font-size:33px;line-height:1.16;letter-spacing:-.6px;margin:0 0 20px;font-weight:650}
+.dim{color:#66756f}
+.bal{background:#12201b;color:#fff;border-radius:28px;padding:26px 26px 28px}
+.bal .dim{color:#a9bbb4;font-size:16px}.bal b{display:block;font-size:46px;letter-spacing:-1.5px;font-weight:650;margin-top:6px}
+.lab{font-size:15px;font-weight:600;color:#66756f;margin:30px 0 8px}
+.row{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid #e0e6e1}
+.row i{flex:none;width:46px;height:46px;border-radius:16px;background:#dfe9e3}.row span{flex:1;font-weight:550}.row em{font-style:normal;font-weight:600}
+.btn{position:absolute;inset-inline:26px;bottom:52px;min-height:66px;border-radius:33px;background:#35d0a5;color:#0b2019;font-weight:650;font-size:20px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 20px}
+.field{background:#fff;border:2px solid #dbe3dd;border-radius:22px;padding:15px 20px;margin-bottom:16px}
+.field small{display:block;color:#66756f;font-size:15px;margin-bottom:4px}.field div{font-size:22px;font-weight:600;min-height:30px}
+#amount{border-color:#12201b}#amount div{font-size:44px;letter-spacing:-1.2px;min-height:59px}
+#text{position:absolute;inset:210px 26px 150px;overflow:hidden;color:#46554f;font-size:18px;line-height:1.5}
+.ok{width:132px;height:132px;border-radius:50%;background:#35d0a5;color:#0b2019;margin:190px auto 34px;display:flex;align-items:center;justify-content:center}
+.ok svg{width:62px}

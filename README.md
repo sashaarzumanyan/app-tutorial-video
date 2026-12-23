@@ -1,27 +1,44 @@
-# App Tutorial Video
+<p align="center">
+  <img src="docs/banner.png" alt="App Tutorial Video: how-to videos for any app, in any language, from redrawn phone screens. Shows the same app screen in English, Arabic and Japanese." width="100%">
+</p>
 
-Make clean, vertical how-to videos for any app, in any language, from redrawn phone screens.
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3-35d0a5?style=flat-square&labelColor=14191c&logo=python&logoColor=white" alt="Python 3">
+  <img src="https://img.shields.io/badge/video-1080x1920-35d0a5?style=flat-square&labelColor=14191c" alt="1080 by 1920 video">
+  <img src="https://img.shields.io/badge/works%20as-a%20Claude%20skill-35d0a5?style=flat-square&labelColor=14191c" alt="Works as a Claude skill">
+</p>
 
-![Tutorial frames in English, Arabic and Japanese](docs/preview.jpg)
+<p align="center">
+  <a href="#quick-start"><b>Quick start</b></a> &nbsp;·&nbsp;
+  <a href="#make-your-own"><b>Make your own</b></a> &nbsp;·&nbsp;
+  <a href="#use-it-with-claude"><b>Use it with Claude</b></a> &nbsp;·&nbsp;
+  <a href="SKILL.md"><b>All options</b></a>
+</p>
 
-You describe the screens and the steps once. One command makes a 1080x1920 video with animated taps, highlights, word-by-word subtitles and your voiceover, plus an `.srt` file. Run it again for the next language.
+<br>
 
-It works as a **skill for Claude**, which can prepare the screens, script and translations with you, or as a **plain Python tool** without any AI.
+Draw your app's screens once and write the steps. One command makes a finished vertical video with taps, highlights, your voiceover and word-by-word subtitles. Run it again for the next language.
+
+<p align="center">
+  <img src="docs/demo.gif" alt="The same tutorial playing in English, Arabic and Japanese, side by side" width="792">
+</p>
+<p align="center"><sub>One project, three languages. In Arabic the whole screen mirrors, and the highlight follows the button.</sub></p>
 
 ## Why redraw the screens?
 
-- **Translation:** every word on the screen can change, not only the subtitles.
-- **Privacy:** no real names, emails or card numbers from a screen recording.
-- **Easy updates:** when a button is renamed, change one line of text and make the video again.
+| 🌍 Translate everything | 🔒 Keep data private | ✏️ Update in minutes |
+|:--|:--|:--|
+| Every word on the screen changes, not only the subtitles. | No real names, emails or card numbers from a screen recording. | A button was renamed? Change one line and make the video again. |
 
-## What it does
+## What you get
 
-- Uses your brand: name, colors, logo, font, intro and outro
-- Supports right-to-left languages, and languages written without spaces, such as Japanese
-- Keeps highlights and taps on the right button when a translation changes the layout
-- Splits one voice recording into lines by finding the pauses
-- Shows typing, scrolling, taps and screen transitions
-- Warns about missing translations, cut-off text and possible private data
+- **Your brand:** name, colors, logo, font, intro and outro
+- **Many languages:** including right-to-left ones, and ones without spaces between words
+- **Highlights that stay in place** when a translation is longer or shorter
+- **Automatic voice timing:** one recording is split into lines at the pauses
+- **Real app moments:** typing, scrolling, taps and screen changes
+- **A safety check** for missing translations, cut-off text and possible private data
+- **Subtitles as a file:** an `.srt` next to every video
 
 ## Quick start
 
@@ -36,39 +53,80 @@ python3 scripts/tutor.py stills example en    # one picture per scene
 python3 scripts/tutor.py video  example en    # example/out/add-habit-en.mp4
 ```
 
-The example is a small invented app in English (`en`), Spanish (`es`), Arabic (`ar`) and Japanese (`ja`). It has no voiceover, so it plays with sound effects only.
+On Windows, write `python` instead of `python3`.
+
+Two examples are included, both for invented apps. They have no voiceover, so you only hear sound effects.
+
+| Folder | App | Languages |
+|:--|:--|:--|
+| `example` | Habit list | `en` `es` `ar` `ja` |
+| `example-payments` | Sending money | `en` `ru` `uz` |
 
 ## Make your own
 
-1. Copy the `example` folder.
-2. In `tutorial.json`, set your brand and list your scenes.
-3. In `screens/`, draw each screen as a small HTML file, with texts written as `{{key}}`.
-4. In `strings/`, make one file per language with all its texts.
-5. Optional: add your recording as `voice/en.mp3`, with a short pause after every line.
-6. Run `check`, look at the `stills`, then make the `video`.
+Copy the `example` folder and change four things:
 
-A scene looks like this:
+| | File | What goes in it |
+|:-:|:--|:--|
+| **1** | `tutorial.json` | Your brand and the list of scenes |
+| **2** | `screens/*.html` | Each app screen, with texts written as `{{key}}` |
+| **3** | `strings/en.json` | All texts, one file per language |
+| **4** | `voice/en.mp3` | Optional: your voice, with a short pause after every line |
+
+Then run `check`, look at the `stills`, and make the `video`.
+
+<details>
+<summary><b>What a scene looks like</b></summary>
+<br>
 
 ```json
-{"screen": "home", "line": "open", "step": "add", "highlight": "#plus", "tap": "#plus"}
+{
+  "screen": "home",
+  "line": "open",
+  "step": "add",
+  "highlight": "#plus",
+  "tap": "#plus"
+}
 ```
 
-All options are described in [SKILL.md](SKILL.md).
+This shows `screens/home.html`, says the line `open`, shows the step title `add`, then highlights and taps the plus button. Typing, scrolling and moving highlights are described in [SKILL.md](SKILL.md).
+
+</details>
+
+<details>
+<summary><b>What is in this folder</b></summary>
+<br>
+
+```text
+SKILL.md            instructions for Claude, and all options
+scripts/tutor.py    the tool
+example/            habit app: English, Spanish, Arabic, Japanese
+example-payments/   payments app: English, Russian, Uzbek
+docs/               pictures for this page
+```
+
+</details>
 
 ## Use it with Claude
 
-Add this folder as a skill (in Claude Code: `~/.claude/skills/app-tutorial-video`), then ask, for example:
+Add this folder as a skill (in Claude Code: `~/.claude/skills/app-tutorial-video`), then ask:
 
 > Make a tutorial that shows how to reset a password in our app. English and Spanish. Here are the screenshots.
 
+Claude can help draw the screens, write the script and translate it. You approve the words before the video is made. The tool also works without any AI.
+
 ## Good to know
 
-- Ask a native speaker to check every translation. Software can't judge wording or pronunciation.
+- Ask a native speaker to check every translation. The example translations haven't been checked by one yet.
 - Use the app's real button names in each language where they exist.
-- The private-data check catches common mistakes, not all of them. Look at every screen yourself.
+- The private-data check doesn't catch everything. Look at every screen yourself.
 - Only use logos and designs you have the right to use, and don't present a video as official if it isn't.
-- Videos are vertical (9:16) only. The code was tested on Linux; other systems may need small changes.
+- Videos are vertical (9:16). The tool was tested on Linux; Windows and Mac may need small changes.
 
 ## Contributing
 
 Ideas, bug reports and new example languages are welcome. Please use invented apps and data in examples.
+
+## License
+
+[MIT](LICENSE). You can use, change and share this project, also in commercial work.

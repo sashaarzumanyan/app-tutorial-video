@@ -1,0 +1,62 @@
+{
+ "name": "send-money",
+ "source": "en",
+ "brand": {
+  "name": "Sample App",
+  "accent": "#35d0a5",
+  "on_accent": "#0b2019",
+  "background": "#101618",
+  "text": "#ffffff",
+  "font": "Inter, 'Noto Sans', sans-serif"
+ },
+ "scenes": [
+  {
+   "screen": "home",
+   "line": "open",
+   "step": "open",
+   "highlight": "#send",
+   "tap": "#send"
+  },
+  {
+   "screen": "form",
+   "line": "sum",
+   "step": "send",
+   "type": [
+    {
+     "into": "#sum",
+     "text": "form.sum"
+    }
+   ],
+   "highlight": [
+    {
+     "at": 0.1,
+     "on": "#amount"
+    },
+    {
+     "at": 0.95,
+     "on": "#next"
+    }
+   ],
+   "tap": "#next"
+  },
+  {
+   "screen": "rules",
+   "line": "check",
+   "step": "check",
+   "scroll": "#text",
+   "highlight": [
+    {
+     "at": 0.6,
+     "on": "#accept"
+    }
+   ],
+   "tap": "#accept"
+  },
+  {
+   "screen": "done",
+   "line": "done",
+   "step": "done",
+   "enter": "fade"
+  }
+ ]
+}

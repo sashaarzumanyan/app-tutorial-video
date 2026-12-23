@@ -1,0 +1,41 @@
+{
+ "ui": {
+  "home.title": "Xayrli tong",
+  "home.balance": "Balans",
+  "home.recent": "Soʻnggi amallar",
+  "home.r1": "Qahva",
+  "home.r2": "Oziq-ovqat",
+  "home.r3": "Qaytarilgan pul",
+  "home.send": "Pul yuborish",
+  "form.title": "Pul yuborish",
+  "form.to": "Kimga",
+  "form.name": "Ism Familiya",
+  "form.amount": "Summa",
+  "form.sum": "$120.00",
+  "form.next": "Davom etish",
+  "rules.title": "Maʼlumotlarni tekshiring",
+  "rules.text": "1. Yuborishdan oldin ismni tekshiring.\n\n2. Pul yuborilgunga qadar oʻtkazmani bekor qilishingiz mumkin.\n\n3. Pul yetib borganda sizga xabar keladi.\n\n4. Yuborishdan oldin ismni tekshiring.\n\n5. Pul yuborilgunga qadar oʻtkazmani bekor qilishingiz mumkin.\n\n6. Pul yetib borganda sizga xabar keladi.\n\n7. Yuborishdan oldin ismni tekshiring.\n\n8. Pul yuborilgunga qadar oʻtkazmani bekor qilishingiz mumkin.\n\n9. Pul yetib borganda sizga xabar keladi.\n\n10. Yuborishdan oldin ismni tekshiring.\n\n11. Pul yuborilgunga qadar oʻtkazmani bekor qilishingiz mumkin.\n\n12. Pul yetib borganda sizga xabar keladi.",
+  "rules.accept": "Tasdiqlash",
+  "done.title": "Pul yuborildi",
+  "done.sub": "Tez orada yetib boradi"
+ },
+ "steps": {
+  "open": "Ilovani oching",
+  "send": "Summani kiriting",
+  "check": "Maʼlumotlarni tekshiring",
+  "done": "Tayyor"
+ },
+ "lines": {
+  "open": "Ilovani oching|va “Pul yuborish” tugmasini bosing.",
+  "sum": "Yubormoqchi boʻlgan summani kiriting.",
+  "check": "Maʼlumotlarni tekshirib, “Tasdiqlash” tugmasini bosing.",
+  "done": "Tayyor! Pulingiz yoʻlda."
+ },
+ "titles": {
+  "intro": "Qanday pul yuborish mumkin",
+  "outro": "Oddiy, qadamma-qadam"
+ },
+ "keep": [
+  "form.sum"
+ ]
+}

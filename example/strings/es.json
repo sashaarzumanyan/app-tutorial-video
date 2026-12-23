@@ -1,9 +1,11 @@
 {
  "ui": {
   "home.title": "Hoy",
-  "home.sub": "2 hábitos",
+  "home.sub": "4 hábitos",
   "home.h1": "Beber agua",
   "home.h2": "Leer 10 páginas",
+  "home.h3": "Estirar 5 minutos",
+  "home.h4": "Planificar el día siguiente",
   "form.title": "Nuevo hábito",
   "form.sub": "Elige un nombre corto",
   "form.label": "Nombre",

@@ -5,9 +5,11 @@
   python3 tutor.py stills PROJECT LANG       contact sheet: one picture per scene
   python3 tutor.py video  PROJECT LANG       out/<name>-<LANG>.mp4 and .srt
 """
-import sys,os,json,re,html,subprocess,wave,glob
+import sys,os,json,re,html,subprocess,wave,glob,tempfile,atexit,shutil
 import numpy as np,cv2
 from playwright.sync_api import sync_playwright
+TMP=tempfile.mkdtemp(prefix='tutor-').replace(os.sep,'/');atexit.register(shutil.rmtree,TMP,ignore_errors=True)   # works on Windows, Mac and Linux
+if hasattr(sys.stdout,'reconfigure'):sys.stdout.reconfigure(encoding='utf-8',errors='replace')
 W,H,FPS,SR=1080,1920,30,48000
 PX,PY,PW,PH=198,150,684,1520          # phone screen on the canvas
 VW,VH=440,978;S=PW/VW                 # HTML screen size in css px
@@ -217,7 +219,7 @@ class Build:
         for tt in([.35] if a else [])+[a+s.T[-2]+.5]+([a+s.TOT+.35] if z else []):
             for f,d,g in((659.3,0,.045),(987.8,.11,.04),(1318.5,.22,.022)):put(fx,bell(f),tt+d,g)
         if s.clips:
-            wav('/tmp/_v.wav',o);r=subprocess.run(['ffmpeg','-hide_banner','-i','/tmp/_v.wav','-af','loudnorm=print_format=json','-f','null','-'],capture_output=True,text=True).stderr;o*=10**((-16-float(json.loads(r[r.rindex('{'):r.rindex('}')+1])['input_i']))/20)
+            wav(f'{TMP}/v.wav',o);r=subprocess.run(['ffmpeg','-hide_banner','-i',f'{TMP}/v.wav','-af','loudnorm=print_format=json','-f','null','-'],capture_output=True,text=True).stderr;o*=10**((-16-float(json.loads(r[r.rindex('{'):r.rindex('}')+1])['input_i']))/20)
         wav(path,o+fx)
 def wav(p,x):
     q=wave.open(p,'wb');q.setnchannels(1);q.setsampwidth(2);q.setframerate(SR);q.writeframes((np.clip(x,-1,1)*32767).astype(np.int16).tobytes());q.close()
@@ -263,7 +265,7 @@ def check(P):
     print(f'{len(L)} languages, {bad} things to fix' if bad else f'{len(L)} languages, all good');return bad
 def main():
     if len(sys.argv)<3:sys.exit(__doc__)
-    cmd,P=sys.argv[1],sys.argv[2].rstrip('/')
+    cmd,P=sys.argv[1],sys.argv[2].rstrip('/\\')
     if cmd=='check':sys.exit(1 if check(P) else 0)
     p=Project(P,sys.argv[3]);b=Build(p);out=f'{P}/out';os.makedirs(out,exist_ok=True);name=f'{out}/{p.cfg["name"]}-{p.lang}'
     if p.miss:sys.exit('missing texts: '+', '.join(sorted(p.miss)))
@@ -273,18 +275,18 @@ def main():
         cv2.imwrite(name+'-stills.jpg',cv2.vconcat([cv2.hconcat(ims[k:k+6]) for k in range(0,len(ims),6)]));print(name+'-stills.jpg',f'main part {b.TOT:.1f} s');return
     parts=[];dur=[];au=[]
     for k,key in enumerate(('intro_video','outro_video')):
-        f=clipfile(p,key);dst=f'/tmp/_{key}.mp4';D=float(p.b.get(key.split('_')[0]+'_seconds',3))
+        f=clipfile(p,key);dst=f'{TMP}/{key}.mp4';D=float(p.b.get(key.split('_')[0]+'_seconds',3))
         if f:d,a=norm(f,dst)
         else:enc(dst,(b.title(k,n/FPS,D) for n in range(round(D*FPS))));d,a=round(D*FPS)/FPS,None
         parts.append(dst);dur.append(d);au.append(a)
-    enc('/tmp/_main.mp4',(b.frame(n/FPS) for n in range(round(b.TOT*FPS))));b.audio(dur[0],dur[1],'/tmp/_a.wav')
+    enc(f'{TMP}/main.mp4',(b.frame(n/FPS) for n in range(round(b.TOT*FPS))));b.audio(dur[0],dur[1],f'{TMP}/a.wav')
     if any(x is not None for x in au):
-        q=wave.open('/tmp/_a.wav');v=np.frombuffer(q.readframes(q.getnframes()),np.int16).astype(np.float32)/32768;t0=[0,dur[0]+b.TOT]
+        q=wave.open(f'{TMP}/a.wav');v=np.frombuffer(q.readframes(q.getnframes()),np.int16).astype(np.float32)/32768;t0=[0,dur[0]+b.TOT]
         for a,t,d in zip(au,t0,dur):
             if a is not None:i=int(t*SR);n=min(int(d*SR),len(v)-i);v[i:i+n]=0;a=a[:n];v[i:i+len(a)]=a
-        wav('/tmp/_a.wav',v)
-    open('/tmp/_l.txt','w').write(''.join(f"file {f}\n" for f in(parts[0],'/tmp/_main.mp4',parts[1])))
-    subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i','/tmp/_l.txt','-i','/tmp/_a.wav','-map','0:v','-map','1:a','-c:v','copy','-af','alimiter=limit=0.84:level=false','-ac','2','-c:a','aac','-b:a','192k','-movflags','+faststart',name+'.mp4'],check=True)
+        wav(f'{TMP}/a.wav',v)
+    open(f'{TMP}/l.txt','w').write(''.join(f"file '{f}'\n" for f in(parts[0],f'{TMP}/main.mp4',parts[1])))
+    subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',f'{TMP}/l.txt','-i',f'{TMP}/a.wav','-map','0:v','-map','1:a','-c:v','copy','-af','alimiter=limit=0.84:level=false','-ac','2','-c:a','aac','-b:a','192k','-movflags','+faststart',name+'.mp4'],check=True)
     cues=[(dur[0]+b.T[i]+a+.1,dur[0]+b.T[i]+min(z,b.D[i]),t) for i in range(b.N) for (a,z,*_),t in zip(b.sub[i],b.shots[i]['txt'])];open(name+'.srt','w',encoding='utf-8').write('\n'.join(f'{n+1}\n{tc(a)} --> {tc(z)}\n{t}\n' for n,(a,z,t) in enumerate(cues)))
     subprocess.run(['ffmpeg','-v','error','-i',name+'.mp4','-f','null','-'],check=True);print(name+'.mp4',f'{sum(dur)+b.TOT:.1f} s')
 if __name__=='__main__':main()

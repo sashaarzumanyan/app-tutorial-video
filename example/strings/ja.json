@@ -1,9 +1,11 @@
 {
  "ui": {
   "home.title": "今日",
-  "home.sub": "2件の習慣",
+  "home.sub": "4件の習慣",
   "home.h1": "水を飲む",
   "home.h2": "10ページ読む",
+  "home.h3": "5分間ストレッチする",
+  "home.h4": "明日の予定を立てる",
   "form.title": "新しい習慣",
   "form.sub": "短い名前を付けましょう",
   "form.label": "名前",
